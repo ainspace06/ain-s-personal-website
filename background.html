@@ -7,14 +7,15 @@
   <link rel="stylesheet" href="style.css">
   <style>
     html {
-      inline-gif {
-  display: inline-block;
-  width: 32px;
-  height: 32px;
-  vertical-align: middle;
-  border-radius: var(--radius-sm);
-}
       scroll-behavior: smooth;
+    }
+
+    .inline-gif {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      vertical-align: middle;
+      border-radius: var(--radius-sm);
     }
 
     body {
@@ -113,6 +114,54 @@
       object-fit: cover;
     }
 
+    /* Hobby Tables with Ordered Lists */
+    .hobby-tables-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      width: 100%;
+    }
+
+    .hobby-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background-color: var(--matcha-soft);
+      border: var(--border-thin);
+      border-left: 5px solid var(--matcha-dark);
+      border-radius: var(--radius-sm);
+      box-shadow: 3px 3px 0px var(--ink-outline);
+      overflow: hidden;
+    }
+
+    .hobby-table td {
+      padding: 1rem 1.25rem;
+      vertical-align: middle;
+    }
+
+    .hobby-table ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-outline);
+    }
+
+    .hobby-table ol li::marker {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--matcha-dark);
+    }
+
+    .hobby-table .hobby-note {
+      font-weight: 400;
+      margin: 0.5rem 0 0;
+    }
+
+    .hobby-table .hobby-photos {
+      justify-self: end;
+      margin-left: auto;
+    }
+
     .song-actions {
       display: flex;
       flex-wrap: wrap;
@@ -153,6 +202,14 @@
       width: 110px;
       height: auto;
       margin-top: 10px;
+    }
+
+    @media (max-width: 700px) {
+      .hobby-table tr,
+      .hobby-table td {
+        display: block;
+        width: 100%;
+      }
     }
   </style>
 </head>
@@ -210,32 +267,50 @@
 
     <section id="hobbies" class="card">
       <h2>Hobbies</h2>
-      <div class="hobbies-layout">
-        <div class="hobbies-left">
-          <ul class="hobby-pills">
-            <li>
-              <strong>Hiking</strong>
-              <p class="hobby-note">
-                For outdoor activities, I like to doing some exercise through doing hiking activities at nature places such as Broga Hills to release stress as I can doing the physical activities to maintain healthier body and mind.
-              </p>
+      <div class="hobby-tables-wrapper">
+        <!-- Table 1: Item 1 -->
+        <table class="hobby-table">
+          <tr>
+            <td>
+              <ol start="1">
+                <li>
+                  <strong>Hiking</strong>
+                  <p class="hobby-note">
+                    For outdoor activities, I like to doing some exercise through doing hiking activities at nature places such as Broga Hills to release stress as I can doing the physical activities to maintain healthier body and mind.
+                  </p>
+                </li>
+              </ol>
+            </td>
+            <td>
               <div class="hobby-photos">
                 <img src="hikingwithfriends.jpg" alt="Hiking activity">
                 <img src="happycat gif.webp" alt="Cat GIF">
               </div>
-            </li>
+            </td>
+          </tr>
+        </table>
 
-            <li>
-              <strong>Jogging</strong>
-              <p class="hobby-note">
-                On weekend, I prefer to doing some brisk walk at night as I can maintain cardiovascular body and mind especially it can enhance my communication through interaction sharing some moments at UiTM Segamat with friends.
-              </p>
+        <!-- Table 2: Item 2 -->
+        <table class="hobby-table">
+          <tr>
+            <td>
+              <ol start="2">
+                <li>
+                  <strong>Jogging</strong>
+                  <p class="hobby-note">
+                    On weekend, I prefer to doing some brisk walk at night as I can maintain cardiovascular body and mind especially it can enhance my communication through interaction sharing some moments at UiTM Segamat with friends.
+                  </p>
+                </li>
+              </ol>
+            </td>
+            <td>
               <div class="hobby-photos">
                 <img src="joggingactivity.jpg" alt="Jogging activity">
                 <img src="cat.gif" alt="Jogging">
               </div>
-            </li>
-          </ul>
-        </div>
+            </td>
+          </tr>
+        </table>
       </div>
     </section>
 
