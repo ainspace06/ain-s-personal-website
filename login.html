@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ain's Personal Website | Sign In</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .bg-video-template {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-video-template video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: none;
+      transform: translateZ(0);
+    }
+
+    .bg-video-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 249, 230, 0.12);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .site-header {
+      width: 100% !important;
+      max-width: 100% !important;
+      border-bottom: 2.5px solid #1e1e1e;
+    }
+
+    .site-header .container,
+    .site-header .nav-bar {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      box-sizing: border-box;
+    }
+
+    .site-header nav {
+      flex: 1 1 auto;
+      display: flex;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 9px 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      padding: 7px 13px;
+      white-space: nowrap;
+    }
+
+    .clock-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 14px;
+      background-color: #fffdf5;
+      border: 2.5px solid #1e1e1e;
+      border-radius: 14px;
+      box-shadow: 3px 3px 0 #1e1e1e;
+      white-space: nowrap;
+      flex-shrink: 0;
+      line-height: 1.25;
+    }
+
+    .clock-badge .time-display {
+      font-weight: 800;
+    }
+
+    .hero {
+      padding: 44px 0 52px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr !important;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 24px;
+    }
+
+    .hero-content {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      background-color: #fffdf5;
+      border: 2.5px solid #1e1e1e;
+      border-radius: 18px;
+      box-shadow: 5px 5px 0 #1e1e1e;
+      padding: 32px;
+    }
+
+    .hero-content > * + * {
+      margin-top: 16px;
+    }
+
+    .hero-content h1 {
+      margin: 0;
+    }
+
+    .hero-content > p {
+      margin: 0;
+    }
+
+    .login-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .login-fields label {
+      font-weight: 700;
+    }
+
+    .login-fields input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 14px;
+      border: 2px solid #1e1e1e;
+      border-radius: 10px;
+      background-color: #ffffff;
+      font: inherit;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .login-error {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border: 2px solid #1e1e1e;
+      border-radius: 10px;
+      background-color: #ffb3b3;
+      color: #1e1e1e;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-video-template" aria-hidden="true">
+    <video src="background.mp4" autoplay muted loop playsinline></video>
+  </div>
+  <div class="bg-video-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo" onclick="restartSite()">Ain's Personal Website</a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="login.html" class="active">Sign In</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="background.html">Background</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="family.html">Family</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="forms.html">Enquiry</a></li>
+        </ul>
+      </nav>
+
+      <div class="clock-badge" aria-live="polite">
+        <span class="time-display" id="time">00:00:00</span>
+        <span class="date-display" id="date">Loading...</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag">Welcome Back</span>
+          <h1>Sign In</h1>
+          <p>
+            Please insert the information below. Your details will kept as confidential information to ensure not sharing with other person.
+          </p>
+
+          <form id="loginForm" action="index.html" method="get">
+            <div class="login-fields">
+              <label for="username">Name</label>
+              <input type="text" id="username" name="username" autocomplete="name" required>
+
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+
+            <div id="loginError" class="login-error" role="alert" hidden></div>
+
+            <div class="hero-actions">
+              <button type="submit" class="btn btn-primary">Enter Website</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="display: block !important; width: 100% !important; text-align: center !important; margin: 0 auto !important;">
+    &copy; <span id="year">2026</span> Ain Faihanah Binti Azir. All Rights Reserved.
+    <a href="mailto:ainfaihanah@gmail.com">Contact me at ainfaihanah@gmail.com</a>
+  </footer>
+
+  <script>
+    const VALID_PASS = "123456";
+
+    function restartSite() {
+      sessionStorage.removeItem("ainFavSongState");
+      window.location.href = "index.html";
+    }
+
+    function updateClock() {
+      const now = new Date();
+
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      document.getElementById("time").textContent = `${hours}:${minutes}:${seconds}`;
+
+      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+
+      const dayName = days[now.getDay()];
+      const day = now.getDate();
+      const month = months[now.getMonth()];
+      const year = now.getFullYear();
+
+      document.getElementById("date").textContent = `${dayName}, ${day} ${month} ${year}`;
+      document.getElementById("year").textContent = year;
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function (event) {
+      const nameInput = document.getElementById("username").value.trim();
+      const passwordInput = document.getElementById("password").value;
+      const errorBox = document.getElementById("loginError");
+
+      if (!nameInput) {
+        event.preventDefault();
+        errorBox.textContent = "Please enter your name.";
+        errorBox.removeAttribute("hidden");
+        return;
+      }
+
+      if (passwordInput !== VALID_PASS) {
+        event.preventDefault();
+        errorBox.textContent = "Invalid Password. The clue password 123456 and please try again.";
+        errorBox.removeAttribute("hidden");
+        return;
+      }
+
+      errorBox.setAttribute("hidden", "");
+      sessionStorage.setItem("isLoggedIn", "true");
+      sessionStorage.setItem("loggedInUser", nameInput);
+    });
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>

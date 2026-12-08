@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ain's Personal Website | Background</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    html {
+      inline-gif {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  vertical-align: middle;
+  border-radius: var(--radius-sm);
+}
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: transparent;
+      position: relative;
+    }
+
+    .bg-video-template {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bg-video-template video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    section[id] {
+      scroll-margin-top: 24px;
+    }
+
+    .site-header .container.nav-bar {
+      max-width: 1520px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 44px;
+      padding: 16px 36px;
+    }
+
+    .brand-logo {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 10px 22px;
+      margin-right: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      padding: 9px 18px;
+      white-space: nowrap;
+    }
+
+    /* Section navigation pills matching the reference style */
+    .section-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 24px 0;
+    }
+
+    .section-jump-pill {
+      display: inline-block;
+      padding: 11px 24px;
+      background-color: #ffffff;
+      color: #111111;
+      border: 2px solid #111111;
+      border-radius: 999px;
+      box-shadow: 3px 3px 0px #111111;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      line-height: 1.2;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+    }
+
+    .section-jump-pill:hover {
+      background-color: #fff5fa;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #111111;
+    }
+
+    .section-jump-pill:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #111111;
+    }
+
+    .profile-layout .profile-photo {
+      width: 240px;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .song-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .song-item audio {
+      width: 260px;
+      max-width: 100%;
+      height: 40px;
+    }
+
+    .spotify-border-btn {
+      display: inline-block;
+      margin-top: 0;
+      padding: 12px 24px;
+      font-size: 1.08rem;
+      border: 2px solid #000000 !important;
+      border-radius: 999px;
+      background-color: #e86ca3 !important;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .spotify-border-btn:hover {
+      background-color: #d9528e !important;
+      border-color: #000000 !important;
+      color: #ffffff !important;
+      transform: translateY(-1px);
+    }
+
+    .song-gif {
+      width: 110px;
+      height: auto;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-video-template" aria-hidden="true">
+    <video src="background.mp4" autoplay muted loop playsinline></video>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo" onclick="restartSite()">Ain's Personal Website</a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="background.html" class="active">Background</a></li>
+          <li><a href="education.html">Education</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="family.html">Family</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="forms.html">Enquiry</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Personal Background</h1>
+
+    <nav class="section-jump-bar" aria-label="Jump to section">
+      <a href="#personal-background" class="section-jump-pill">Personal Background</a>
+      <a href="#hobbies" class="section-jump-pill">Hobbies</a>
+      <a href="#favorite-songs" class="section-jump-pill">Favourite Songs</a>
+      <a href="#quotes" class="section-jump-pill">Favorite Quote</a>
+    </nav>
+
+    <section id="personal-background" class="card">
+      <h2>Personal Background</h2>
+      <div class="profile-layout">
+        <img src="ainfaihanah.jpg" alt="Ain Faihanah Binti Azir" class="profile-photo">
+        <div class="info-grid">
+          <strong>Name</strong>
+          <span>:Ain Faihanah Binti Azir</span>
+          <strong>Gender</strong>
+          <span>:Female</span>
+          <strong>Citizenship:</strong>
+          <span>:Malaysian</span>
+          <strong>Date of Birth</strong>
+          <span>:xxxxxx-xx-xxxx</span>
+          <strong>Address</strong>
+          <span>:No.11b Jalan Permata 40b, Jalan Kebun, 40200, Shah Alam Selangor</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="hobbies" class="card">
+      <h2>Hobbies</h2>
+      <div class="hobbies-layout">
+        <div class="hobbies-left">
+          <ul class="hobby-pills">
+            <li>
+              <strong>Hiking</strong>
+              <p class="hobby-note">
+                For outdoor activities, I like to doing some exercise through doing hiking activities at nature places such as Broga Hills to release stress as I can doing the physical activities to maintain healthier body and mind.
+              </p>
+              <div class="hobby-photos">
+                <img src="hikingwithfriends.jpg" alt="Hiking activity">
+                <img src="happycat gif.webp" alt="Cat GIF">
+              </div>
+            </li>
+
+            <li>
+              <strong>Jogging</strong>
+              <p class="hobby-note">
+                On weekend, I prefer to doing some brisk walk at night as I can maintain cardiovascular body and mind especially it can enhance my communication through interaction sharing some moments at UiTM Segamat with friends.
+              </p>
+              <div class="hobby-photos">
+                <img src="joggingactivity.jpg" alt="Jogging activity">
+                <img src="cat.gif" alt="Jogging">
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="favorite-songs" class="card">
+      <h2>Favourite Song</h2>
+      <div class="song-list">
+        <div class="song-item">
+          <div class="song-title">Yuna - Dan Sebenarnya</div>
+          <div class="song-actions">
+            <audio controls preload="none">
+              <source src="Dan Sebenarnya - Yuna ( lyrics ).mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+            <a
+              href="https://open.spotify.com/track/3upQF9W7dSw8tJ9tm6BNlu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="song-link spotify-border-btn"
+            >
+              Open on Spotify
+            </a>
+          </div>
+          <img src="smile cat.webp" alt="Songs" class="song-gif">
+        </div>
+      </div>
+    </section>
+
+    <section id="quotes" class="card quote-card">
+      <h2>Favourite Quote</h2>
+      <p>"If we lose today, wake up with another new goal tomorrow."</p>
+    </section>
+  </main>
+
+  <footer style="display: block !important; width: 100% !important; text-align: center !important; margin: 0 auto !important;">
+    &copy; <span id="year">2026</span> Ain Faihanah Binti Azir. All Rights Reserved.
+    <a href="mailto:ainfaihanah@gmail.com">Contact me at ainfaihanah@gmail.com</a>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function restartSite() {
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>

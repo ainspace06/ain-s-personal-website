@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ain's Personal Website | Gallery</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+html {
+
+scroll-behavior: smooth;
+
+}
+
+
+
+body {
+
+background-color: transparent;
+
+color: #1e1e1e;
+
+position: relative;
+
+min-height: 100vh;
+
+}
+
+
+
+.bg-video {
+
+position: fixed;
+
+inset: 0;
+
+width: 100%;
+
+height: 100%;
+
+object-fit: cover;
+
+z-index: -2;
+
+pointer-events: none;
+
+}
+
+
+
+.bg-video-overlay {
+
+position: fixed;
+
+inset: 0;
+
+background: rgba(247, 244, 200, 0.45);
+
+z-index: -1;
+
+pointer-events: none;
+
+}
+
+
+
+section[id] {
+
+scroll-margin-top: 90px;
+
+}
+
+
+
+.gallery-title-pill {
+
+display: inline-block;
+
+background-color: #fffdf5;
+
+color: #d9385a;
+
+border: 2.5px solid #1e1e1e;
+
+border-radius: 999px;
+
+padding: 10px 28px;
+
+margin: 24px 0 18px;
+
+font-size: 2rem;
+
+font-weight: 800;
+
+box-shadow: 4px 5px 0 #1e1e1e;
+
+}
+
+
+
+.gallery-jump-bar {
+
+display: flex;
+
+flex-wrap: wrap;
+
+gap: 14px;
+
+margin: 8px 0 26px;
+
+}
+
+
+
+.gallery-pill {
+
+display: inline-block;
+
+background-color: #ffffff;
+
+color: #1e1e1e;
+
+border: 2px solid #1e1e1e;
+
+border-radius: 999px;
+
+padding: 9px 20px;
+
+font-size: 0.95rem;
+
+font-weight: 700;
+
+text-decoration: none;
+
+box-shadow: 3px 4px 0 #1e1e1e;
+
+transition: transform 0.15s ease, background-color 0.15s ease;
+
+}
+
+
+
+.gallery-pill:hover {
+
+background-color: #f8b7cf;
+
+transform: translate(-1px, -1px);
+
+}
+
+
+
+.gallery-section-card {
+
+position: relative;
+
+background-color: rgba(255, 253, 247, 0.94);
+
+border-left: 3px solid #1e1e1e;
+
+border-top: 14px solid #f7b5ce;
+
+border-radius: 16px;
+
+padding: 24px 28px;
+
+margin-bottom: 24px;
+
+box-shadow: 0 6px 18px rgba(30, 30, 30, 0.08);
+
+}
+
+
+
+.gallery-section-card h2 {
+
+margin: 0 0 6px;
+
+font-size: 1.5rem;
+
+color: #2f6f31;
+
+}
+
+
+
+.gallery-role-tag {
+
+display: inline-block;
+
+background-color: #f8b7cf;
+
+color: #1e1e1e;
+
+border: 2px solid #1e1e1e;
+
+border-radius: 999px;
+
+padding: 3px 12px;
+
+font-size: 0.85rem;
+
+font-weight: 700;
+
+margin-bottom: 14px;
+
+}
+
+
+
+.gallery-section-card p {
+
+margin: 0 0 18px;
+
+line-height: 1.6;
+
+color: #2d2d2d;
+
+}
+
+
+
+.gallery-grid {
+
+display: grid;
+
+grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+
+gap: 18px;
+
+}
+
+
+
+.photo-card {
+
+background-color: #ffffff;
+
+border: 2px solid #1e1e1e;
+
+border-radius: 12px;
+
+overflow: hidden;
+
+box-shadow: 3px 3px 0 #1e1e1e;
+
+transition: transform 0.15s ease;
+
+}
+
+
+
+.photo-card:hover {
+
+transform: translate(-1px, -2px);
+
+}
+
+
+
+.photo-card img,
+
+.photo-card video {
+
+width: 100%;
+
+height: 220px;
+
+object-fit: cover;
+
+display: block;
+
+cursor: pointer;
+
+}
+
+
+
+.photo-caption {
+
+padding: 10px 12px;
+
+font-size: 0.92rem;
+
+font-weight: 700;
+
+color: #1e1e1e;
+
+border-top: 2px solid #1e1e1e;
+
+background-color: #fffdf5;
+
+}
+
+
+
+.lightbox {
+
+display: none;
+
+position: fixed;
+
+inset: 0;
+
+background: rgba(30, 30, 30, 0.78);
+
+z-index: 2000;
+
+align-items: center;
+
+justify-content: center;
+
+padding: 20px;
+
+}
+
+
+
+.lightbox.open {
+
+display: flex;
+
+justify-content: center;
+
+align-items: center;
+
+}
+
+
+
+.lightbox-content {
+
+background-color: #fffdf7;
+
+border: 2.5px solid #1e1e1e;
+
+border-top: 14px solid #f7b5ce;
+
+border-radius: 16px;
+
+box-shadow: 5px 6px 0 #1e1e1e;
+
+max-width: 540px;
+
+width: 100%;
+
+margin: auto;
+
+padding: 20px;
+
+text-align: center;
+
+position: relative;
+
+}
+
+
+
+.lightbox-content img,
+
+.lightbox-content video {
+
+display: block;
+
+margin: 0 auto 12px;
+
+max-width: 100%;
+
+max-height: 380px;
+
+object-fit: contain;
+
+border-radius: 12px;
+
+border: 2px solid #1e1e1e;
+
+}
+
+
+
+#lightboxTitle {
+
+margin: 0 0 6px;
+
+color: #2f6f31;
+
+font-size: 1.25rem;
+
+text-align: center;
+
+}
+
+
+
+#lightboxDesc {
+
+margin: 0;
+
+color: #2d2d2d;
+
+line-height: 1.5;
+
+text-align: center;
+
+}
+
+
+
+.close-btn {
+
+position: absolute;
+
+top: 10px;
+
+right: 12px;
+
+background-color: #f8b7cf;
+
+color: #1e1e1e;
+
+border: 2px solid #1e1e1e;
+
+border-radius: 999px;
+
+padding: 4px 12px;
+
+font-weight: 700;
+
+cursor: pointer;
+
+box-shadow: 2px 2px 0 #1e1e1e;
+
+}
+
+
+
+.close-btn:hover {
+
+background-color: #ffffff;
+
+}
+
+</style>
+
+</head>
+
+<body id="top">
+
+<video class="bg-video" autoplay muted loop playsinline>
+
+<source src="background.mp4" type="video/mp4">
+
+</video>
+
+<div class="bg-video-overlay"></div>
+
+
+
+<header class="site-header">
+
+<div class="container nav-bar">
+
+<a href="index.html" class="brand-logo">Ain's Personal Website</a>
+
+<nav aria-label="Primary navigation">
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="background.html">Background</a></li>
+
+<li><a href="education.html">Education</a></li>
+
+<li><a href="experience.html">Experience</a></li>
+
+<li><a href="family.html">Family</a></li>
+
+<li><a href="gallery.html" class="active" aria-current="page">Gallery</a></li>
+
+<li><a href="forms.html">Enquiry</a></li>
+
+</ul>
+
+</nav>
+
+</div>
+
+</header>
+
+
+
+<main class="container">
+
+<h1 class="gallery-title-pill">Photo Gallery</h1>
+
+
+
+<nav class="gallery-jump-bar" aria-label="Jump to gallery section">
+
+<a href="#photo-collection" class="gallery-pill">Photo Collection</a>
+
+</nav>
+
+
+
+<section id="photo-collection" class="gallery-section-card">
+
+<h2>Favorite Moments</h2>
+
+<span class="gallery-role-tag">Pictures &amp; Memories</span>
+
+<p>A collection of both picture and video journey in my life.</p>
+
+<div class="gallery-grid">
+
+<div class="photo-card">
+
+<img
+
+src="eid picture 2026.jpg"
+
+alt="Eid Picture 2026"
+
+onclick="openLightbox(this.src, 'Eid Picture 2026', 'Eid celebration moment in 2026 at Besut, Terengganu.')"
+
+>
+
+<div class="photo-caption">Eid Picture 2026</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<img
+
+src="eid picture.jpg"
+
+alt="Eid Picture 2025"
+
+onclick="openLightbox(this.src, 'Eid Picture 2025', 'Eid celebration in Kelantan.')"
+
+>
+
+<div class="photo-caption">Eid Picture 2025</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<img
+
+src="eid picture 2024.jpg"
+
+alt="Mother's Side"
+
+onclick="openLightbox(this.src, 'Mother\'s Side', 'Eid celebration moment filled with laughter and sweet memories.')"
+
+>
+
+<div class="photo-caption">Mother's Side</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<img
+
+src="cousin of father's side.jpg"
+
+alt="Cousin of Father's Side"
+
+onclick="openLightbox(this.src, 'Cousin of Father\'s Side', 'Eid celebration in Pahang.')"
+
+>
+
+<div class="photo-caption">Cousin of Father's Side</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<img
+
+src="iftar picture.jpg"
+
+alt="Iftar with Friends"
+
+onclick="openLightbox(this.src, 'Iftar with Friends', 'Breaking fast together with friends at Masjid Sultan Salahuddin Abdul Aziz Shah Mosque while sharing life updates, tears, and laughter.')"
+
+>
+
+<div class="photo-caption">Iftar with Friends</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<img
+
+src="cousin.jpg"
+
+alt="Little Cousin"
+
+onclick="openLightbox(this.src, 'Little Cousin', 'Spending time with cousins and family.')"
+
+>
+
+<div class="photo-caption">Little Cousin</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<img
+
+src="sem 4 picture.jpg"
+
+alt="Photo During Class"
+
+onclick="openLightbox(this.src, 'Photo During Class', 'Semester 4 class moment with Madam Rab.')"
+
+>
+
+<div class="photo-caption">Photo During Class</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<img
+
+src="sem 5 picture.jpg"
+
+alt="Selfie Picture"
+
+onclick="openLightbox(this.src, 'Selfie Picture', 'Semester 5 trio photo.')"
+
+>
+
+<div class="photo-caption">Selfie Picture</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<img
+
+src="duo picture.jpg"
+
+alt="Classmate"
+
+onclick="openLightbox(this.src, 'Classmate', 'Photo with a classmate.')"
+
+>
+
+<div class="photo-caption">Classmate</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<img
+
+src="ent picture.jpg"
+
+alt="Ent Discussion"
+
+onclick="openLightbox(this.src, 'Ent Discussion', 'Group discussion session.')"
+
+>
+
+<div class="photo-caption">Ent Discussion</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<img
+
+src="sem 1 picture.jpg"
+
+alt="Sem 1 Picture"
+
+onclick="openLightbox(this.src, 'Sem 1 Picture', 'Semester 1 memory.')"
+
+>
+
+<div class="photo-caption">Sem 1 Picture</div>
+
+</div>
+
+
+
+<div class="photo-card">
+
+<video
+
+src="high school friend.mp4"
+
+controls
+
+onclick="openLightbox(this.src, 'High School of Bittersweet Memories', 'High school memories sharing everything together and sacrificing time and money throughout our high school journey.')"
+
+></video>
+
+<div class="photo-caption">High School of Bittersweet Memories</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+
+
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+
+<div class="lightbox-content" onclick="event.stopPropagation()">
+
+<button type="button" class="close-btn" onclick="closeLightbox()">Close</button>
+
+<img id="lightboxImg" src="" alt="">
+
+<video id="lightboxVideo" src="" controls style="display: none;"></video>
+
+<h3 id="lightboxTitle"></h3>
+
+<p id="lightboxDesc"></p>
+
+</div>
+
+</div>
+
+
+
+<footer style="display: block !important; width: 100% !important; text-align: center !important; margin: 0 auto !important;">
+
+&copy; <span id="year">2026</span> Ain Faihanah Binti Azir. All Rights Reserved.
+<a href="mailto:ainfaihanah@gmail.com">Contact me at ainfaihanah@gmail.com</a>
+</footer>
+
+
+
+<script>
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+
+
+function openLightbox(src, title, desc) {
+
+const img = document.getElementById("lightboxImg");
+
+const vid = document.getElementById("lightboxVideo");
+
+const isVideo = src.toLowerCase().endsWith(".mp4");
+
+
+
+if (isVideo) {
+
+img.style.display = "none";
+
+img.src = "";
+
+vid.style.display = "block";
+
+vid.src = src;
+
+vid.play().catch(() => {});
+
+} else {
+
+vid.pause();
+
+vid.style.display = "none";
+
+vid.src = "";
+
+img.style.display = "block";
+
+img.src = src;
+
+}
+
+
+
+document.getElementById("lightboxTitle").textContent = title;
+
+document.getElementById("lightboxDesc").textContent = desc || "";
+
+document.getElementById("lightbox").classList.add("open");
+
+}
+
+
+
+function closeLightbox() {
+
+const vid = document.getElementById("lightboxVideo");
+
+vid.pause();
+
+vid.src = "";
+
+document.getElementById("lightbox").classList.remove("open");
+
+}
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,675 @@
+/* ==========================================================================
+   Personal Website Stylesheet with Template Backdrop (style.css)
+   ========================================================================== */
+
+:root {
+  /* Palette matched to the matcha, cream, strawberry pink & gingham template */
+  --bg-matcha: #9ec972;
+  --bg-butter: #f7f4b5;
+  --bg-cream: #fffdf5;
+  --pink-frame: #f9b8d0;
+  --pink-bright: #e94e89;
+  --pink-hover: #cf3672;
+  --matcha-dark: #4f7932;
+  --matcha-soft: #e3f1cf;
+  --berry-red: #c92a3e;
+  --ink-outline: #231f20;
+  --text-secondary: #524d47;
+
+  /* Typography */
+  --font-heading: "Comic Sans MS", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  /* Borders, Radii & Layout */
+  --border-thick: 3px solid var(--ink-outline);
+  --border-thin: 2px solid var(--ink-outline);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --shadow-sticker: 5px 5px 0px var(--ink-outline);
+  --container-width: 1060px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Template image as a full-page fixed backdrop with a soft cream/matcha wash */
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-outline);
+  background-color: var(--bg-butter);
+  background-image:
+    linear-gradient(rgba(255, 253, 245, 0.72), rgba(247, 244, 181, 0.76)),
+    url("image_4175c6.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--pink-bright);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--pink-hover);
+}
+
+.container {
+  width: min(100% - 2rem, var(--container-width));
+  margin-inline: auto;
+}
+
+main.container {
+  padding-block: 2rem 1rem;
+}
+
+.page-title {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--berry-red);
+  background-color: var(--bg-cream);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 1.4rem;
+  margin: 0 0 1.75rem;
+  box-shadow: var(--shadow-sticker);
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--pink-frame);
+  border-bottom: var(--border-thick);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 70px;
+}
+
+.brand-logo {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-outline);
+  background-color: var(--bg-cream);
+  padding: 0.3rem 0.9rem;
+  border: var(--border-thin);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0px var(--ink-outline);
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-outline);
+  background-color: var(--bg-cream);
+  padding: 0.35rem 0.85rem;
+  border: var(--border-thin);
+  border-radius: 999px;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background-color: var(--pink-bright);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Hero Section featuring the template artwork on the right panel */
+.hero {
+  padding-block: 3.5rem 2.5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  align-items: center;
+  gap: 2rem;
+  background-color: var(--pink-frame);
+  border: var(--border-thick);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sticker);
+}
+
+.hero-content {
+  background-color: var(--bg-cream);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background-color: var(--pink-bright);
+  color: #ffffff;
+  border: var(--border-thin);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  line-height: 1.15;
+  color: var(--berry-red);
+  margin: 0 0 1rem;
+}
+
+.hero p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin: 0 0 1.75rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: var(--border-thin);
+  box-shadow: 3px 3px 0px var(--ink-outline);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--ink-outline);
+}
+
+.btn-primary {
+  background-color: var(--pink-bright);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--pink-hover);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background-color: var(--matcha-soft);
+  color: var(--ink-outline);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-matcha);
+  color: var(--ink-outline);
+}
+
+.hero-media {
+  background-color: var(--bg-cream);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  box-shadow: 4px 4px 0px var(--ink-outline);
+}
+
+.hero-media img {
+  border-radius: var(--radius-sm);
+  border: var(--border-thin);
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* Sections & Cards */
+.section {
+  padding-block: 2.75rem;
+}
+
+.section-header {
+  display: inline-block;
+  background-color: var(--bg-cream);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.75rem;
+  box-shadow: 4px 4px 0px var(--ink-outline);
+}
+
+.section-header h2 {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: var(--matcha-dark);
+  margin: 0 0 0.35rem;
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--bg-cream);
+  border: var(--border-thick);
+  border-top: 12px solid var(--pink-frame);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  margin-bottom: 1.75rem;
+  box-shadow: var(--shadow-sticker);
+}
+
+.card h2 {
+  font-family: var(--font-heading);
+  margin: 0 0 1.25rem;
+  padding-left: 0.75rem;
+  border-left: 4px solid var(--pink-bright);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--matcha-dark);
+}
+
+.card h3 {
+  font-family: var(--font-heading);
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  color: var(--pink-bright);
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* Personal Background: info on left, smaller photo on right */
+.profile-layout {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.profile-photo {
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0px var(--ink-outline);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem 1.25rem;
+  align-items: baseline;
+}
+
+/* Hobbies: pills on left, smaller photos on right */
+.hobbies-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.hobby-pills {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.hobby-pills li {
+  background-color: var(--matcha-soft);
+  border: var(--border-thin);
+  border-left: 5px solid var(--matcha-dark);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1.1rem;
+  font-weight: 700;
+  color: var(--ink-outline);
+  box-shadow: 3px 3px 0px var(--ink-outline);
+}
+
+.hobby-note {
+  margin: 1rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.hobby-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 106px);
+  gap: 0.75rem;
+  justify-self: end;
+}
+
+.hobby-photos img {
+  width: 106px;
+  height: 106px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: var(--border-thick);
+  box-shadow: 3px 3px 0px var(--ink-outline);
+}
+
+/* Favorite Songs */
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.song-item {
+  background-color: #ffffff;
+  border: var(--border-thin);
+  border-left: 5px solid var(--pink-bright);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 3px 3px 0px var(--ink-outline);
+}
+
+.song-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink-outline);
+}
+
+.song-item audio {
+  width: 100%;
+}
+
+.song-link {
+  font-weight: 700;
+  font-size: 0.92rem;
+  align-self: flex-start;
+}
+
+/* Quote Card */
+.quote-card p {
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--ink-outline);
+}
+
+/* Gallery Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.gallery-item {
+  margin: 0;
+  background-color: var(--bg-cream);
+  border: var(--border-thick);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sticker);
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: var(--border-thin);
+}
+
+.gallery-caption {
+  padding: 0.85rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-outline);
+  background-color: var(--matcha-soft);
+}
+
+/* Enquiry Form */
+.form-card {
+  max-width: 620px;
+}
+
+.enquiry-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.form-group {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink-outline);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink-outline);
+  background-color: #ffffff;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--pink-bright);
+  box-shadow: 3px 3px 0px var(--pink-frame);
+}
+
+.form-help {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.form-fieldset {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background-color: #ffffff;
+  border: var(--border-thin);
+  border-radius: var(--radius-sm);
+}
+
+.form-fieldset legend {
+  padding-inline: 0.45rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink-outline);
+}
+
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.radio-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-status {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.form-status.is-success {
+  color: var(--matcha-dark);
+}
+
+.form-status.is-error {
+  color: var(--berry-red);
+}
+
+.enquiry-form button {
+  justify-self: start;
+}
+
+/* Footer */
+.site-footer,
+footer {
+  margin-top: 3rem;
+  padding: 1.75rem 1.25rem;
+  border-top: var(--border-thick);
+  background-color: var(--pink-frame);
+  color: var(--ink-outline);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-inner p {
+  margin: 0;
+  background-color: var(--bg-cream);
+  padding: 0.35rem 0.9rem;
+  border: var(--border-thin);
+  border-radius: 999px;
+}
+
+#live-clock {
+  font-weight: 700;
+  color: var(--pink-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 820px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+
+  .hero-media {
+    order: -1;
+  }
+
+  .hobbies-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hobby-photos {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 760px) {
+  .profile-layout {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 0.85rem;
+  }
+
+  .nav-links {
+    gap: 0.5rem;
+  }
+
+  .hero {
+    padding-block: 2.25rem 1.75rem;
+  }
+
+  .hobby-photos {
+    grid-template-columns: repeat(2, minmax(0, 96px));
+  }
+
+  .hobby-photos img {
+    width: 96px;
+    height: 96px;
+  }
+}
