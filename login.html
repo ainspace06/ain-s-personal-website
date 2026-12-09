@@ -3,9 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ain's Personal Website | Sign In</title>
+  <title>Ain's Personal Website | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', 'Segoe UI', sans-serif !important;
+      color: #231f20;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #f9b8d0;
+    }
+
+    /* Background Video */
     .bg-video-template {
       position: fixed;
       inset: 0;
@@ -20,157 +39,366 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: none;
-      transform: translateZ(0);
     }
 
     .bg-video-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(255, 249, 230, 0.12);
+      background: rgba(255, 249, 230, 0.08);
       z-index: -1;
       pointer-events: none;
     }
 
+    /* Top Header */
     .site-header {
-      width: 100% !important;
-      max-width: 100% !important;
+      width: 100%;
+      background-color: #fbd0e6;
       border-bottom: 2.5px solid #1e1e1e;
-    }
-
-    .site-header .container,
-    .site-header .nav-bar {
-      width: 100% !important;
-      max-width: 100% !important;
-      margin: 0 !important;
+      padding: 12px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 24px;
-      box-sizing: border-box;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
+    /* Brand Pill with Dashed Inner Border (Title - Sans-Serif Italic) */
+    .brand-pill {
+      background-color: #fffdf5;
+      border: 2.5px solid #1e1e1e;
+      border-radius: 999px;
+      padding: 5px;
+      box-shadow: 0 3px 0 #1e1e1e;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-pill span {
+      display: block;
+      border: 1.5px dashed #e28eb6;
+      border-radius: 999px;
+      padding: 7px 22px;
+      font-family: 'DM Sans', 'Segoe UI', sans-serif !important;
+      font-style: italic !important;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #1e1e1e;
+      white-space: nowrap;
+    }
+
+    /* Navigation Pills (Two-Row Layout: 5 top, 3 bottom - Comic Sans) */
     .site-header nav {
       flex: 1 1 auto;
       display: flex;
       justify-content: center;
-      min-width: 0;
-    }
-
-    .brand-logo {
-      white-space: nowrap;
-      flex-shrink: 0;
-      padding: 9px 16px;
     }
 
     .nav-links {
+      list-style: none;
       display: flex;
-      align-items: center;
-      justify-content: space-evenly;
       flex-wrap: wrap;
-      gap: 8px;
-      width: 100%;
-      margin: 0;
-      padding: 0;
+      justify-content: center;
+      gap: 8px 10px;
+      max-width: 560px;
     }
 
     .nav-links a {
-      padding: 7px 13px;
+      display: inline-block;
+      text-decoration: none;
+      background-color: #fffdf5;
+      color: #1e1e1e;
+      font-family: 'Comic Sans MS', 'Comic Sans', cursive !important;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 7px 18px;
+      border: 2px solid #1e1e1e;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 #1e1e1e;
+      transition: transform 0.15s ease, background-color 0.15s ease;
       white-space: nowrap;
     }
 
+    .nav-links a:hover {
+      background-color: #ffe6f2;
+      transform: translateY(-2px);
+    }
+
+    .nav-links a.active {
+      background-color: #c2186a;
+      color: #ffffff;
+    }
+
+    /* Digital Clock Badge */
     .clock-badge {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 7px 14px;
+      padding: 8px 22px;
       background-color: #fffdf5;
       border: 2.5px solid #1e1e1e;
       border-radius: 14px;
-      box-shadow: 3px 3px 0 #1e1e1e;
+      box-shadow: 0 3px 0 #1e1e1e;
       white-space: nowrap;
       flex-shrink: 0;
-      line-height: 1.25;
+      line-height: 1.3;
     }
 
     .clock-badge .time-display {
-      font-weight: 800;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #1e1e1e;
     }
 
-    .hero {
-      padding: 44px 0 52px;
+    .clock-badge .date-display {
+      font-size: 0.78rem;
+      color: #524d47;
     }
 
-    .hero-grid {
+    /* Main Pink Board Container */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 0 20px 36px;
+    }
+
+    .hero-board {
+      width: 100%;
+      max-width: 1120px;
+      background-color: #f8bddb;
+      border-left: 2.5px solid #1e1e1e;
+      border-right: 2.5px solid #1e1e1e;
+      border-bottom: 2.5px solid #1e1e1e;
+      border-radius: 0 0 24px 24px;
+      padding: 36px 40px;
       display: grid;
-      grid-template-columns: 1fr !important;
-      max-width: 680px;
-      width: 100%;
-      margin: 0 auto;
-      gap: 24px;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 36px;
     }
 
-    .hero-content {
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
+    /* Left Cream Welcome Card */
+    .welcome-card {
       background-color: #fffdf5;
       border: 2.5px solid #1e1e1e;
-      border-radius: 18px;
-      box-shadow: 5px 5px 0 #1e1e1e;
-      padding: 32px;
+      border-radius: 22px;
+      padding: 32px 34px;
+      box-shadow: 0 4px 0 #1e1e1e;
     }
 
-    .hero-content > * + * {
-      margin-top: 16px;
-    }
-
-    .hero-content h1 {
-      margin: 0;
-    }
-
-    .hero-content > p {
-      margin: 0;
-    }
-
-    .login-fields {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .login-fields label {
+    .badge-pill {
+      display: inline-block;
+      background-color: #f7f1a8;
+      border: 1.5px solid #1e1e1e;
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 0.8rem;
       font-weight: 700;
+      margin-bottom: 16px;
     }
 
-    .login-fields input {
+    /* Hero Title (Sans-Serif Italic) */
+    .hero-title {
+      font-family: 'DM Sans', 'Segoe UI', sans-serif !important;
+      font-style: italic !important;
+      font-weight: 700 !important;
+      font-size: 2.85rem !important;
+      line-height: 1.14 !important;
+      color: #c2186a !important;
+      margin-bottom: 16px;
+    }
+
+    .highlight-bar {
+      display: inline-block;
       width: 100%;
-      box-sizing: border-box;
-      padding: 10px 14px;
-      border: 2px solid #1e1e1e;
-      border-radius: 10px;
+      background: linear-gradient(transparent 38%, #f7f1a8 38%);
+      padding: 0 4px;
+    }
+
+    .greeting {
+      font-family: 'DM Sans', sans-serif !important;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #4f7932;
+      margin-bottom: 12px;
+    }
+
+    .intro-text {
+      font-family: 'DM Sans', sans-serif !important;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #4a3f44;
+      margin-bottom: 22px;
+    }
+
+    /* Dashed Keyword Search Box */
+    .search-box-container {
+      border: 1.5px dashed #eb8ab9;
+      border-radius: 22px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
       background-color: #ffffff;
-      font: inherit;
     }
 
-    .hero-actions {
+    .search-label {
+      display: inline-block;
+      background-color: #fdd6ea;
+      border: 1px solid #eb8ab9;
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8a2454;
+      margin-bottom: 10px;
+    }
+
+    .search-input-row {
       display: flex;
-      gap: 16px;
-      margin-top: 20px;
+      gap: 10px;
     }
 
-    .login-error {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border: 2px solid #1e1e1e;
-      border-radius: 10px;
-      background-color: #ffb3b3;
+    .search-input-row input {
+      flex: 1;
+      padding: 10px 18px;
+      border: 1.5px solid #f0b6d3;
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      background-color: #ffffff;
+    }
+
+    .search-input-row input:focus {
+      border-color: #c2186a;
+    }
+
+    .go-btn {
+      background-color: #fdd6ea;
+      border: 1.5px solid #eb8ab9;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
       color: #1e1e1e;
+      cursor: pointer;
+    }
+
+    .go-btn:hover {
+      background-color: #f8b4d6;
+    }
+
+    /* Action Buttons */
+    .cta-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-secondary {
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif !important;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 11px 24px;
+      border: 2px solid #1e1e1e;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 #1e1e1e;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: #c2186a;
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background-color: #e4ecd8;
+      color: #1e1e1e;
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Toggleable Photo Note Box */
+    .photo-note-card {
+      margin-top: 18px;
+      background-color: #ffffff;
+      border: 2px solid #1e1e1e;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 0.9rem;
+    }
+
+    .photo-note-card p {
+      margin-bottom: 10px;
+    }
+
+    .note-sticker {
+      width: 110px;
+      height: auto;
+      display: block;
+    }
+
+    /* Right Double-Framed Photo */
+    .photo-frame-outer {
+      background-color: #fffdf5;
+      border: 2.5px solid #1e1e1e;
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 4px 0 #1e1e1e;
+    }
+
+    .photo-frame-inner {
+      border: 2px solid #1e1e1e;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: #fde8f2;
+    }
+
+    .photo-frame-inner img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 16px;
+      font-family: 'DM Sans', sans-serif !important;
+      font-size: 0.86rem;
       font-weight: 600;
+      color: #1e1e1e;
+      background-color: #fbd0e6;
+      border-top: 2.5px solid #1e1e1e;
+    }
+
+    footer a {
+      color: #c2186a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .site-header {
+        justify-content: center;
+      }
+      .hero-board {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .hero-title {
+        font-size: 2.25rem !important;
+      }
     }
   </style>
 </head>
@@ -180,76 +408,104 @@
   </div>
   <div class="bg-video-overlay" aria-hidden="true"></div>
 
+  <!-- Ain's Personal Website-->
   <header class="site-header">
-    <div class="container nav-bar">
-      <a href="index.html" class="brand-logo" onclick="restartSite()">Ain's Personal Website</a>
+    <a href="index.html" class="brand-pill" onclick="restartSite()">
+      <span>Ain's Personal Website</span>
+    </a>
 
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="login.html" class="active">Sign In</a></li>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="background.html">Background</a></li>
-          <li><a href="education.html">Education</a></li>
-          <li><a href="experience.html">Experience</a></li>
-          <li><a href="family.html">Family</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="forms.html">Enquiry</a></li>
-        </ul>
-      </nav>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="login.html">Sign In</a></li>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="background.html">Background</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="family.html">Family</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="forms.html">Enquiry</a></li>
+      </ul>
+    </nav>
 
-      <div class="clock-badge" aria-live="polite">
-        <span class="time-display" id="time">00:00:00</span>
-        <span class="date-display" id="date">Loading...</span>
-      </div>
+    <div class="clock-badge" aria-live="polite">
+      <span class="time-display" id="time">00:00:00</span>
+      <span class="date-display" id="date">Loading...</span>
     </div>
   </header>
 
+  <!-- Main Pink Board -->
   <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <span class="hero-tag">Welcome Back</span>
-          <h1>Sign In</h1>
-          <p>
-            Please insert the information below. Your details will kept as confidential information to ensure not sharing with other person.
-          </p>
+    <section class="hero-board">
 
-          <form id="loginForm" action="index.html" method="get">
-            <div class="login-fields">
-              <label for="username">Name</label>
-              <input type="text" id="username" name="username" autocomplete="name" required>
+      <!-- Left Cream Card -->
+      <div class="welcome-card">
+        <span class="badge-pill">Welcome Space</span>
 
-              <label for="password">Password</label>
-              <input type="password" id="password" name="password" autocomplete="current-password" required>
-            </div>
+        <h1 class="hero-title">
+          <i>Ain's Personal<br>
+          <span class="highlight-bar">Website</span></i>
+        </h1>
 
-            <div id="loginError" class="login-error" role="alert" hidden></div>
+        <h2 class="greeting" id="greetingHeading">Hi, I'm Ain!</h2>
 
-            <div class="hero-actions">
-              <button type="submit" class="btn btn-primary">Enter Website</button>
-            </div>
+        <p class="intro-text">
+          Welcome to Ain Personal Website! Thank you for visiting my website
+          interface. I am <strong>Ain Faihanah Binti Azir</strong>, and this space interface where I
+          share my personal journey as adulting life. Feel free to explore and get to
+          know me better.
+        </p>
+
+        <!-- Keyword Search Box -->
+        <div class="search-box-container">
+          <span class="search-label">Type a keyword</span>
+          <form id="keywordForm" class="search-input-row">
+            <input type="text" id="keywordInput" placeholder="where to? e.g. gallery, family..." autocomplete="off">
+            <button type="submit" class="go-btn">Go</button>
           </form>
         </div>
+
+        <!-- Action Buttons -->
+        <div class="cta-buttons">
+          <a href="background.html" class="btn-primary">Explore Background</a>
+          <button type="button" id="photoNoteBtn" class="btn-secondary">Photo Note</button>
+        </div>
+
+        <!-- Toggleable Photo Note Box -->
+        <div id="photoNoteBox" class="photo-note-card" hidden>
+          <p>The picture of me, Ain. Nice to meet you.</p>
+          <img src="cat stare.webp" alt="Cute cat sticker" class="note-sticker">
+        </div>
       </div>
+
+      <!-- Right Double-Framed Photo -->
+      <div class="photo-frame-outer">
+        <div class="photo-frame-inner">
+          <img src="personalphoto.jpg" alt="Ain Faihanah">
+        </div>
+      </div>
+
     </section>
   </main>
 
-  <footer style="display: block !important; width: 100% !important; text-align: center !important; margin: 0 auto !important;">
+  <!-- Footer -->
+  <footer>
     &copy; <span id="year">2026</span> Ain Faihanah Binti Azir. All Rights Reserved.
     <a href="mailto:ainfaihanah@gmail.com">Contact me at ainfaihanah@gmail.com</a>
   </footer>
 
   <script>
-    const VALID_PASS = "123456";
-
     function restartSite() {
       sessionStorage.removeItem("ainFavSongState");
       window.location.href = "index.html";
     }
 
+    const loggedInUser = sessionStorage.getItem("loggedInUser");
+    if (loggedInUser) {
+      document.getElementById("greetingHeading").textContent = `Hi ${loggedInUser}, I'm Ain!`;
+    }
+
     function updateClock() {
       const now = new Date();
-
       const hours = String(now.getHours()).padStart(2, "0");
       const minutes = String(now.getMinutes()).padStart(2, "0");
       const seconds = String(now.getSeconds()).padStart(2, "0");
@@ -270,28 +526,43 @@
       document.getElementById("year").textContent = year;
     }
 
-    document.getElementById("loginForm").addEventListener("submit", function (event) {
-      const nameInput = document.getElementById("username").value.trim();
-      const passwordInput = document.getElementById("password").value;
-      const errorBox = document.getElementById("loginError");
+    // Keyword Search Navigation
+    document.getElementById("keywordForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const query = document.getElementById("keywordInput").value.trim().toLowerCase();
+      const routes = {
+        "sign in": "login.html",
+        "signin": "login.html",
+        "login": "login.html",
+        "home": "index.html",
+        "background": "background.html",
+        "education": "education.html",
+        "experience": "experience.html",
+        "family": "family.html",
+        "gallery": "gallery.html",
+        "photo": "gallery.html",
+        "enquiry": "forms.html",
+        "form": "forms.html",
+        "contact": "forms.html"
+      };
 
-      if (!nameInput) {
-        event.preventDefault();
-        errorBox.textContent = "Please enter your name.";
-        errorBox.removeAttribute("hidden");
-        return;
+      for (const key in routes) {
+        if (query.includes(key)) {
+          window.location.href = routes[key];
+          return;
+        }
       }
+      alert("Page not found! Try typing: background, education, experience, family, gallery, or enquiry.");
+    });
 
-      if (passwordInput !== VALID_PASS) {
-        event.preventDefault();
-        errorBox.textContent = "Invalid Password. The clue password 123456 and please try again.";
-        errorBox.removeAttribute("hidden");
-        return;
+    // Photo Note Toggle
+    document.getElementById("photoNoteBtn").addEventListener("click", function () {
+      const box = document.getElementById("photoNoteBox");
+      if (box.hasAttribute("hidden")) {
+        box.removeAttribute("hidden");
+      } else {
+        box.setAttribute("hidden", "");
       }
-
-      errorBox.setAttribute("hidden", "");
-      sessionStorage.setItem("isLoggedIn", "true");
-      sessionStorage.setItem("loggedInUser", nameInput);
     });
 
     updateClock();
